@@ -1,8 +1,9 @@
-import {Application, Color,} from "pixi.js";
+import {Application, BitmapText, Color,} from "pixi.js";
 import { Bird } from "./Bird";
 
 const app = new Application();
 const color = new Color("#00ccff");
+let gameStarted = false;
 let gameOver = false;
 await app.init({
     width: 320,
@@ -10,22 +11,58 @@ await app.init({
     backgroundColor: color
 });
 const bird = new Bird();
+const gameStartText = new BitmapText("Press Space to Start", {
+    fontFamily: "Arial",
+    fontSize: 24,
+    fill: 0xffffff,
+    align: "center"
+});
+const gameOverText = new BitmapText("Game Over! \n Press Space to Restart", {
+    fontFamily: "Arial",
+    fontSize: 24,
+    fill: 0xff0000,
+    align: "center"
+});
+gameStartText.x = app.screen.width / 2 - gameStartText.width / 2;
+gameStartText.y = app.screen.height / 2 - gameStartText.height / 2;
+gameOverText.x = app.screen.width / 2 - gameOverText.width / 2;
+gameOverText.y = app.screen.height / 2 - gameOverText.height / 2;
 await bird.init();
 bird.setPosition(app.screen.width / 2, app.screen.height / 2);
-
+app.stage.addChild(gameStartText);
+app.stage.addChild(gameOverText);
+gameOverText.visible = false;
 app.stage.addChild(bird.getSprite());
 //app.stage.addChild(text);
 app.ticker.add(() => {
+    if(gameStarted) {
     if (!gameOver) {
         bird.updatePosition();
         if(bird.isDead) {
             gameOver = true;
+            gameOverText.visible = true;
         }
     }
+}
 });
 window.addEventListener("keydown", (e) => {
-    if (e.code === "Space" && !gameOver) {
+    if(e.code === "Space" && !gameStarted) {
+        // Restart the game
+        gameStarted = true;
+        gameOver = false;
+        bird.startGame();
+        gameStartText.visible = false;
+    }
+    if (e.code === "Space" && gameStarted && !gameOver) {
         bird.jump();
+    }
+    if(e.code === "Space" && gameOver) {
+        // Restart the game
+        gameOver = false;
+        gameStarted = true;
+        bird.setPosition(app.screen.width / 2, app.screen.height / 2);
+        bird.startGame();
+        gameOverText.visible = false;
     }
 });
 document.body.appendChild(app.canvas);

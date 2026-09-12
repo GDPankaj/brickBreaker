@@ -13,12 +13,13 @@ export class Bird {
         this.sprite = new Sprite(tex);
         this.sprite.x = this.position.x;
         this.sprite.y = this.position.y;
+        this.gravity = 0;
     }
 
     public updatePosition(){
         this.velocity.y += this.gravity;
-        if(this.velocity.y > 2){
-            this.velocity.y = 2;
+        if(this.velocity.y > 4){
+            this.velocity.y = 4;
         }
         this.position.x += this.velocity.x;
         this.position.y += this.velocity.y;
@@ -29,7 +30,10 @@ export class Bird {
             this.isDead = true;
         }
     }
-
+    public startGame() {
+        this.gravity = 0.5;
+        this.isDead = false;
+    }
     public setPosition(x: number, y: number) {
         this.position.x = x;
         this.position.y = y;

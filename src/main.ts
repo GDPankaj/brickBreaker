@@ -1,5 +1,6 @@
 import {Application, BitmapText, Color,} from "pixi.js";
 import { Bird } from "./Bird";
+import {Pipe} from "./Pipe";
 
 const app = new Application();
 const color = new Color("#00ccff");
@@ -10,6 +11,7 @@ await app.init({
     height: 240,
     backgroundColor: color
 });
+const pipe = new Pipe();
 const bird = new Bird();
 const gameStartText = new BitmapText("Press Space to Start", {
     fontFamily: "Arial",
@@ -27,12 +29,14 @@ gameStartText.x = app.screen.width / 2 - gameStartText.width / 2;
 gameStartText.y = app.screen.height / 2 - gameStartText.height / 2;
 gameOverText.x = app.screen.width / 2 - gameOverText.width / 2;
 gameOverText.y = app.screen.height / 2 - gameOverText.height / 2;
+await pipe.init();
 await bird.init();
 bird.setPosition(app.screen.width / 2, app.screen.height / 2);
 app.stage.addChild(gameStartText);
 app.stage.addChild(gameOverText);
 gameOverText.visible = false;
 app.stage.addChild(bird.getSprite());
+app.stage.addChild(pipe.getSprite());
 //app.stage.addChild(text);
 app.ticker.add(() => {
     if(gameStarted) {

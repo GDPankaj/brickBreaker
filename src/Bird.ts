@@ -40,6 +40,19 @@ export class Bird {
         this.updatePosition();
     }
 
+    public getLeftBound() : Number{
+        return this.position.x;
+    }
+    public getRightBound() : Number{
+        return this.position.x + this.sprite.width;
+    }
+    public getTopBound() : Number{
+        return this.position.y;
+    }
+    public getBottomBound() : Number{
+        return this.position.y + this.sprite.width;
+    }
+
     public getSprite(): Sprite {
         return this.sprite;
     }

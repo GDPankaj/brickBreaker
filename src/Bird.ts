@@ -1,5 +1,6 @@
 import {Assets, Sprite} from "pixi.js";
 import birdImage from './assets/Bird.png';
+import { Collider } from "./Collider";
 
 export class Bird {
 
@@ -8,12 +9,16 @@ export class Bird {
     private velocity = { x: 0, y: 0 };
     private gravity = 0.5;
     public isDead = false;
+    public collider : Collider = null as unknown as Collider;
     public async init(){
         const tex = await Assets.load(birdImage);
         this.sprite = new Sprite(tex);
         this.sprite.x = this.position.x;
         this.sprite.y = this.position.y;
         this.gravity = 0;
+
+        this.collider = new Collider();
+        this.collider.init(this.sprite.x, this.sprite.y , this.sprite.width, this.sprite.height);
     }
 
     public updatePosition(){
@@ -29,6 +34,7 @@ export class Bird {
         if(this.position.y + this.sprite.height > 240){
             this.isDead = true;
         }
+        this.collider.updateCollider(this.sprite.x, this.sprite.y);
     }
     public startGame() {
         this.gravity = 0.5;

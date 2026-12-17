@@ -13,6 +13,7 @@ export class Bird {
     public async init(){
         const tex = await Assets.load(birdImage);
         this.sprite = new Sprite(tex);
+        this.sprite._texture.source.scaleMode = "nearest";
         this.sprite.x = this.position.x;
         this.sprite.y = this.position.y;
         this.gravity = 0;

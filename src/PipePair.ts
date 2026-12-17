@@ -11,6 +11,7 @@ export class PipePair{
 
         await this.pipe1.init();
         await this.pipe2.init();
+        this.pipe2.rotateUpsideDown();
         this.pipe1.setPosition(xPos, 0);
         this.pipe2.setPosition(xPos, this.pipe1.getYPos() + this.pipe1.getSprite().height + this.gapBetweenPipes);
         this.updatePairPos();

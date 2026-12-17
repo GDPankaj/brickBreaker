@@ -11,6 +11,7 @@ export class Pipe{
     public async init(){
         const tex = await Assets.load(pipeImage);
         this.sprite = new Sprite(tex);
+        this.sprite.texture.source.scaleMode = "nearest";
         this.sprite.x = this.position.x;
         this.sprite.y = this.position.y;
         
@@ -61,5 +62,10 @@ export class Pipe{
     }
     public getBottomBound() : number{
         return this.position.y + this.sprite.width;
+    }
+    public rotateUpsideDown(){
+        this.sprite.anchor.set(0.5, 0.5);
+        this.sprite.rotation = Math.PI;
+        this.sprite.anchor.set(1, 1);
     }
 }

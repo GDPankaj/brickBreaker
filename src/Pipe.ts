@@ -5,7 +5,7 @@ import { Collider } from "./Collider";
 export class Pipe{
     private sprite : Sprite = null as unknown as Sprite;
     private position = { x: 0, y: 0 };
-    private leftMovementSpeed : number = 5;
+    private leftMovementSpeed : number = 0;
     public collider : Collider = null as unknown as Collider;
     
     public async init(){
@@ -41,20 +41,25 @@ export class Pipe{
         this.collider.updateCollider(this.sprite.x, this.sprite.y);
     }
 
+    public startGame() {
+        this.leftMovementSpeed = 2;
+        //this.isDead = false;
+    }
+
     public getSprite(): Sprite {
         return this.sprite;
     }
 
-    public getLeftBound() : Number{
+    public getLeftBound() : number{
         return this.position.x;
     }
-    public getRightBound() : Number{
+    public getRightBound() : number{
         return this.position.x + this.sprite.width;
     }
-    public getTopBound() : Number{
+    public getTopBound() : number{
         return this.position.y;
     }
-    public getBottomBound() : Number{
+    public getBottomBound() : number{
         return this.position.y + this.sprite.width;
     }
 }

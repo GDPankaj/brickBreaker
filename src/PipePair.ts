@@ -23,7 +23,7 @@ export class PipePair{
         this.pipe2.setPosition(xPos, this.pipe1.getYPos() + this.pipe1.getSprite().height + this.gapBetweenPipes);
         this.updatePairPos();
         this.setHeightOfPipePair();
-        this.updatePairPos();
+        //this.updatePairPos();
     }
 
     public setHeightOfPipePair(){

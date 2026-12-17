@@ -13,7 +13,14 @@ await app.init({
     backgroundColor: color
 });
 //const pipe = new Pipe();
-const pipePair1 = new PipePair();
+var firstPipePairIndex: number = 0;
+var lastPipePairIndex: number = 0;
+const pipePairs : PipePair[] = [];
+for(let i = 0; i <5 ; i ++){
+    const pipePair = new PipePair();
+    pipePairs.push(pipePair);
+}
+lastPipePairIndex = pipePairs.length - 1;
 const bird = new Bird();
 const gameStartText = new BitmapText("Press Space to Start", {
     fontFamily: "Arial",
@@ -32,7 +39,11 @@ gameStartText.y = app.screen.height / 2 - gameStartText.height / 2;
 gameOverText.x = app.screen.width / 2 - gameOverText.width / 2;
 gameOverText.y = app.screen.height / 2 - gameOverText.height / 2;
 //await pipe.init();
-await pipePair1.init(app.screen.width + 10);
+//await pipePair1.init(app.screen.width + 10);
+
+for(let i = 0; i < pipePairs.length; i++){
+    await pipePairs[i].init(app.screen.width + 10 + 26 + i * 120) //26 is pipe width forget to cache it
+}
 await bird.init();
 bird.setPosition(app.screen.width / 2, app.screen.height / 2);
 //pipe.setPosition(app.screen.width / 2, -pipe.getSprite().height/2);
@@ -41,21 +52,38 @@ app.stage.addChild(gameOverText);
 gameOverText.visible = false;
 app.stage.addChild(bird.getSprite());
 //app.stage.addChild(pipe.getSprite());
-app.stage.addChild(pipePair1.getPipe1().getSprite());
-app.stage.addChild(pipePair1.getPipe2().getSprite());
+//app.stage.addChild(pipePair1.getPipe1().getSprite());
+//app.stage.addChild(pipePair1.getPipe2().getSprite());
 //app.stage.addChild(text);
+for(let i =0 ; i<pipePairs.length; i++){
+    app.stage.addChild(pipePairs[i].getPipe1().getSprite())
+    app.stage.addChild(pipePairs[i].getPipe2().getSprite())
+}
 app.ticker.add(() => {
     if(gameStarted) {
     if (!gameOver) {
         bird.updatePosition();
-        pipePair1.updatePairPos();
-
-        if(bird.collider.isCollisionWithOther(pipePair1.getPipe1().collider)){
-            bird.isDead = true;
+        
+        for(let i =0; i<pipePairs.length; i++){
+            pipePairs[i].updatePairPos();
         }
-        else if(bird.collider.isCollisionWithOther(pipePair1.getPipe2().collider)){
-            bird.isDead = true;
+        if(pipePairs[firstPipePairIndex].getPipe1().getRightBound() < 0){
+            pipePairs[firstPipePairIndex].resetPair(pipePairs[lastPipePairIndex].getPipe1().getXPos() + 26 + 120)
+            lastPipePairIndex = firstPipePairIndex;
+            firstPipePairIndex += 1;
+            if(firstPipePairIndex >= pipePairs.length){
+                firstPipePairIndex = 0;
+            }
         }
+        for(let i =0; i<pipePairs.length; i++){
+            if(bird.collider.isCollisionWithOther(pipePairs[i].getPipe1().collider)){
+                bird.isDead = true;
+            }
+            else if(bird.collider.isCollisionWithOther(pipePairs[i].getPipe2().collider)){
+                bird.isDead = true;
+            }
+        }
+        
         if(bird.isDead) {
             gameOver = true;
             gameOverText.visible = true;
@@ -69,6 +97,10 @@ window.addEventListener("keydown", (e) => {
         gameStarted = true;
         gameOver = false;
         bird.startGame();
+        for(let i =0; i<pipePairs.length; i++){
+            pipePairs[i].getPipe1().startGame();
+            pipePairs[i].getPipe2().startGame();
+        }
         gameStartText.visible = false;
     }
     if (e.code === "Space" && gameStarted && !gameOver) {
@@ -78,8 +110,14 @@ window.addEventListener("keydown", (e) => {
         // Restart the game
         gameOver = false;
         gameStarted = true;
+        firstPipePairIndex = 0;
+        lastPipePairIndex = pipePairs.length - 1;
         bird.setPosition(app.screen.width / 2, app.screen.height / 2);
         bird.startGame();
+        for(let i =0; i<pipePairs.length; i++){
+            pipePairs[i].resetPair(app.screen.width + 10 + 26 + i * 120) //26 is pipe width forget to cache it
+        }
+
         gameOverText.visible = false;
     }
 });
